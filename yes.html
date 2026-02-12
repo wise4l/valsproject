@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAY 💕</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>OSHEEEYYYYYY!! 💕</h1>
+    <p class="love-text">
+      We are each others valentines!!!💌
+      Can't wait to make more memories with you and spend time together!!                   
+      I Love Youu Now And Always ❤️
+    </p>
+    <p class="hearts">💖💖💖</p>
+  </div>
+  <div class="random-images">
+    <div class="polaroid-frame" id="img1">
+      <img src="Photo1.jpg" alt="Cute 1" />
+    </div>
+    <div class="polaroid-frame" id="img2">
+      <img src="Photo2.jpg" alt="Cute 2" />
+    </div>
+    <div class="polaroid-frame" id="img3">
+      <img src="Photo3.jpg" alt="Cute 3" />
+    </div>
+    <div class="polaroid-frame" id="img4">
+      <img src="Photo4.jpg" alt="Cute 4" />
+    </div>
+    <div class="polaroid-frame" id="img5">
+      <img src="Photo5.jpg" alt="Cute 5" />
+    </div>
+    <div class="polaroid-frame" id="img6">
+      <img src="Photo6.jpg" alt="Cute 6" />
+    </div>
+    <div class="polaroid-frame" id="img7">
+      <img src="Photo7.jpg" alt="Cute 7" />
+    </div>
+  </div>
+  <script>
+    // Make all polaroid-frame images draggable
+    function makeImagesDraggable() {
+      const images = document.querySelectorAll('.polaroid-frame');
+      images.forEach(img => {
+        img.style.position = 'absolute';
+        // Initial position: stack them below the love-text
+        img.style.left = (window.innerWidth / 2 - 60 + Math.random() * 40 - 20) + 'px';
+        img.style.top = (window.innerHeight / 2 + 120 + Math.random() * 40 - 20) + 'px';
+
+        let offsetX = 0, offsetY = 0, dragging = false;
+
+        img.addEventListener('mousedown', startDrag);
+        img.addEventListener('touchstart', startDrag, { passive: false });
+
+        function startDrag(e) {
+          dragging = true;
+          img.style.zIndex = 1000;
+          if (e.type === 'touchstart') {
+            offsetX = e.touches[0].clientX - img.getBoundingClientRect().left;
+            offsetY = e.touches[0].clientY - img.getBoundingClientRect().top;
+          } else {
+            offsetX = e.clientX - img.getBoundingClientRect().left;
+            offsetY = e.clientY - img.getBoundingClientRect().top;
+          }
+          document.addEventListener('mousemove', drag);
+          document.addEventListener('mouseup', endDrag);
+          document.addEventListener('touchmove', drag, { passive: false });
+          document.addEventListener('touchend', endDrag);
+        }
+
+        function drag(e) {
+          if (!dragging) return;
+          let clientX, clientY;
+          if (e.type === 'touchmove') {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+          } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+          }
+          img.style.left = (clientX - offsetX) + 'px';
+          img.style.top = (clientY - offsetY) + 'px';
+          e.preventDefault();
+        }
+
+        function endDrag() {
+          dragging = false;
+          img.style.zIndex = '';
+          document.removeEventListener('mousemove', drag);
+          document.removeEventListener('mouseup', endDrag);
+          document.removeEventListener('touchmove', drag);
+          document.removeEventListener('touchend', endDrag);
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', makeImagesDraggable);
+  </script>
+  </div>
+</body>
+<footer>Pictures are moveable🙃</footer>
+</html>
